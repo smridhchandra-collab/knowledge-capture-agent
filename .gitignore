@@ -1,0 +1,15 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Vector store / local data
+chroma_db/
+*.sqlite3
+
+# OS
+.DS_Store
