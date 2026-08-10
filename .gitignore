@@ -13,3 +13,6 @@ chroma_db/
 
 # OS
 .DS_Store
+
+# Generated interview / capture outputs
+output/
