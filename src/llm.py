@@ -8,6 +8,8 @@ across the pipeline.
 from __future__ import annotations
 
 import os
+import sys
+import time
 from dataclasses import dataclass, field
 
 import anthropic
@@ -59,8 +61,21 @@ def client() -> anthropic.Anthropic:
     return _client
 
 
-def complete(system: str, user: str, max_tokens: int = 2000, tools=None, tool_choice=None):
-    """Single completion. Returns the raw response so Stage 5 can read tool blocks."""
+def complete(
+    system: str,
+    user: str,
+    max_tokens: int = 2000,
+    tools=None,
+    tool_choice=None,
+    label: str = "thinking",
+):
+    """Single completion. Returns the raw response so Stage 5 can read tool blocks.
+
+    Streamed, but assembled into one final message so callers keep a simple return
+    contract. Streaming is here for operability, not speed: a large structured
+    generation can take a minute or more, and a silent terminal is indistinguishable
+    from a hang — which is how you end up killing a call you already paid for.
+    """
     kwargs = dict(model=MODEL, max_tokens=max_tokens, system=system,
                   messages=[{"role": "user", "content": user}])
     if tools:
@@ -68,7 +83,18 @@ def complete(system: str, user: str, max_tokens: int = 2000, tools=None, tool_ch
     if tool_choice:
         kwargs["tool_choice"] = tool_choice
 
-    resp = client().messages.create(**kwargs)
+    started = last_tick = time.time()
+    print(f"  [{label}", end="", flush=True, file=sys.stderr)
+    with client().messages.stream(**kwargs) as stream:
+        # Iterate raw events, not `text_stream`: a forced tool call emits no text at
+        # all, so a text-only loop would sit silent through the whole generation.
+        for _ in stream:
+            if time.time() - last_tick > 2:
+                last_tick = time.time()
+                print(".", end="", flush=True, file=sys.stderr)
+        resp = stream.get_final_message()
+    print(f" {time.time() - started:.0f}s]", flush=True, file=sys.stderr)
+
     USAGE.add(resp)
     return resp
 

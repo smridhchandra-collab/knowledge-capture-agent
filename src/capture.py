@@ -207,7 +207,7 @@ def build_prompt(interview: dict, departure_type: str) -> str:
     )
 
 
-def _call(prompt: str) -> dict:
+def _call(prompt: str, label: str = "capturing") -> dict:
     resp = complete(
         CAPTURE_SYSTEM,
         prompt,
@@ -215,6 +215,7 @@ def _call(prompt: str) -> dict:
         tools=[CAPTURE_TOOL],
         # Forcing the tool is what turns "please return JSON" into a constraint.
         tool_choice={"type": "tool", "name": "record_capture"},
+        label=label,
     )
     return next(b for b in resp.content if b.type == "tool_use").input
 
@@ -239,7 +240,8 @@ def capture(interview: dict, departure_type: str, max_repairs: int = 1) -> Captu
             _call(
                 f"{prompt}\n\n=== YOUR PREVIOUS OUTPUT FAILED VALIDATION ===\n{problems}\n"
                 "Return the corrected structure. Drop any entry you cannot cite to a "
-                "filename that appears in the evidence."
+                "filename that appears in the evidence.",
+                label=f"repair {repairs}",
             )
         )
         errors, bad = validate(data)
