@@ -130,6 +130,7 @@ class CaptureResult:
     data: dict
     schema_errors: list[str] = field(default_factory=list)
     bad_citations: list[str] = field(default_factory=list)
+    repairs: int = 0
 
     @property
     def valid(self) -> bool:
@@ -145,6 +146,25 @@ def corpus_filenames() -> set[str]:
     return {p.name for p in CORPUS_DIR.rglob("*.md")}
 
 
+def coerce(data: dict) -> dict:
+    """Undo the one malformation that is benign: a JSON-encoded array as a string.
+
+    Tool use constrains the model's output but is not a hard guarantee, and the
+    most common miss is emitting `"[{...}]"` instead of `[{...}]`. That is a
+    serialisation slip, not a content error, so it is safe to parse rather than
+    pay for a retry. Anything else is a real failure and goes to `repair()`.
+    """
+    fixed = dict(data)
+    for key in ("sop_updates", "contact_handoffs"):
+        value = fixed.get(key)
+        if isinstance(value, str):
+            try:
+                fixed[key] = json.loads(value)
+            except json.JSONDecodeError:
+                pass
+    return fixed
+
+
 def validate(data: dict) -> tuple[list[str], list[str]]:
     """Schema conformance, then citation resolution. Neither trusts the model."""
     errors = [
@@ -158,6 +178,7 @@ def validate(data: dict) -> tuple[list[str], list[str]]:
         for entries in data.values()
         if isinstance(entries, list)
         for entry in entries
+        if isinstance(entry, dict)
         for c in entry.get("citations", [])
         if c not in known
     ]
@@ -186,18 +207,44 @@ def build_prompt(interview: dict, departure_type: str) -> str:
     )
 
 
-def capture(interview: dict, departure_type: str) -> CaptureResult:
+def _call(prompt: str) -> dict:
     resp = complete(
         CAPTURE_SYSTEM,
-        build_prompt(interview, departure_type),
+        prompt,
         max_tokens=4000,
         tools=[CAPTURE_TOOL],
         # Forcing the tool is what turns "please return JSON" into a constraint.
         tool_choice={"type": "tool", "name": "record_capture"},
     )
-    block = next(b for b in resp.content if b.type == "tool_use")
-    errors, bad = validate(block.input)
-    return CaptureResult(departure_type, block.input, errors, bad)
+    return next(b for b in resp.content if b.type == "tool_use").input
+
+
+def capture(interview: dict, departure_type: str, max_repairs: int = 1) -> CaptureResult:
+    """Generate, validate, and repair once if the payload does not conform.
+
+    The repair loop exists because forced tool use is best-effort, not a hard
+    guarantee — a real run produced a malformed payload during development. Feeding
+    the validator's own error messages back is cheaper and more reliable than
+    hoping a resample lands, and it bounds the failure instead of crashing on it.
+    """
+    prompt = build_prompt(interview, departure_type)
+    data = coerce(_call(prompt))
+    errors, bad = validate(data)
+    repairs = 0
+
+    while (errors or bad) and repairs < max_repairs:
+        repairs += 1
+        problems = "\n".join(f"- {e}" for e in errors + [f"unknown citation {c!r}" for c in bad])
+        data = coerce(
+            _call(
+                f"{prompt}\n\n=== YOUR PREVIOUS OUTPUT FAILED VALIDATION ===\n{problems}\n"
+                "Return the corrected structure. Drop any entry you cannot cite to a "
+                "filename that appears in the evidence."
+            )
+        )
+        errors, bad = validate(data)
+
+    return CaptureResult(departure_type, data, errors, bad, repairs)
 
 
 def load_or_run_interview(departure_type: str, n_questions: int) -> dict:
@@ -217,25 +264,35 @@ def load_or_run_interview(departure_type: str, n_questions: int) -> dict:
 # ---------------------------------------------------------------------------
 
 
+def _entries(data: dict, key: str) -> list[dict]:
+    """Only well-formed entries get rendered; malformed ones are the validator's job."""
+    value = data.get(key)
+    return [e for e in value if isinstance(e, dict)] if isinstance(value, list) else []
+
+
 def show(result: CaptureResult) -> None:
-    for u in result.data.get("sop_updates", []):
+    updates = _entries(result.data, "sop_updates")
+    handoffs = _entries(result.data, "contact_handoffs")
+
+    for u in updates:
         print(f"\n[{u['confidence'].upper():<6}] {u['target_sop']:<12} {u['change_type']}")
         print(f"  {u['title']}")
         print(f"  now      : {u['current_practice']}")
         print(f"  proposed : {u['proposed_text']}")
         print(f"  cites    : {', '.join(u['citations'])}")
 
-    for c in result.data.get("contact_handoffs", []):
+    for c in handoffs:
         flag = "" if c["successor_named"] else "  << NO SUCCESSOR NAMED"
         print(f"\n{c['name']} — {c['organization']} ({c['role']}){flag}")
         print(f"  call for : {c['call_them_for']}")
         print(f"  cites    : {', '.join(c['citations'])}")
 
+    status = "PASS" if result.valid else "FAIL"
     print(
-        f"\nvalidation: {len(result.data.get('sop_updates', []))} sop updates, "
-        f"{len(result.data.get('contact_handoffs', []))} handoffs | "
+        f"\nvalidation [{status}]: {len(updates)} sop updates, {len(handoffs)} handoffs | "
         f"schema errors {len(result.schema_errors)} | "
-        f"unresolvable citations {len(result.bad_citations)}"
+        f"unresolvable citations {len(result.bad_citations)} | "
+        f"repairs {result.repairs}"
     )
     for e in result.schema_errors:
         print(f"  SCHEMA  {e}")
@@ -257,11 +314,13 @@ def main() -> None:
 
     interview = load_or_run_interview(args.type, args.questions)
     result = capture(interview, args.type)
-    show(result)
 
+    # Save before rendering. A display bug must never destroy work you paid for.
     OUTPUT_DIR.mkdir(exist_ok=True)
     out = OUTPUT_DIR / f"capture_{args.type}.json"
     out.write_text(json.dumps(result.data, indent=2))
+
+    show(result)
     print(f"\nsaved -> {out}\nusage: {USAGE}")
 
 
