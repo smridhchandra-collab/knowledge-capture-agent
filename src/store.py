@@ -28,7 +28,11 @@ from chromadb.utils import embedding_functions
 
 from .ingest import load_chunks
 
-DB_DIR = Path(__file__).resolve().parent.parent / "chroma_db"
+# Overridable so an experiment can build a scratch index — a different embedding
+# model or chunking setting — without clobbering the one the demo runs from.
+DB_DIR = Path(
+    os.environ.get("KCA_DB_DIR", Path(__file__).resolve().parent.parent / "chroma_db")
+)
 COLLECTION = "knowledge_capture"
 
 
