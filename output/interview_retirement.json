@@ -1,0 +1,79 @@
+{
+  "departure_type": "retirement",
+  "window_days": null,
+  "profile_sources": [
+    "2026-01-12_decision_flap-tuck-torque-adjustment.md",
+    "2026-01-26_incident_case-splitting-flap-tuck.md",
+    "2026-02-09_note_recycled-corrugate-board-qualification.md",
+    "2026-02-20_email_chain-lubrication-frequency-humidity.md",
+    "2026-03-03_note_changeover-efficiency-review.md",
+    "2026-04-01_incident_pallet-instability-transport.md",
+    "2026-05-26_note_shrink-tunnel-zone2-seasonal-adjustment.md",
+    "2026-06-09_incident_under-shrink-cold-start.md",
+    "2026-06-16_incident_label-misapplication-checkweigher-lane.md",
+    "2026-06-23_note_handoff-key-contacts-open-items.md",
+    "2026-07-02_email_retirement-announcement-transition.md"
+  ],
+  "exchanges": [
+    {
+      "question": "You dropped the flap-tuck servo torque to 38 when the recycled-content board started splitting cases in December \u2014 how do you know 38 is low enough to prevent splits but still high enough that flaps won't fail closure downstream under handling or stacking load?",
+      "answer": "",
+      "sources": [
+        "2026-01-12_decision_flap-tuck-torque-adjustment.md (2026-01-12) \u00a7 Context + Decision",
+        "2026-01-26_incident_case-splitting-flap-tuck.md (2026-01-26) \u00a7 Summary + Findings",
+        "2026-01-12_decision_flap-tuck-torque-adjustment.md (2026-01-12) \u00a7 Rationale + Next Steps",
+        "2026-01-26_incident_case-splitting-flap-tuck.md (2026-01-26) \u00a7 Disposition",
+        "2026-02-09_note_recycled-corrugate-board-qualification.md (2026-02-09) \u00a7 Background + Status"
+      ]
+    },
+    {
+      "question": "You've been manually topping up the main drive chain lube at the one-week mark every summer since noticing it washes off faster in high humidity \u2014 what does the chain sound like when it's running too dry, and at what point in that progression do you intervene before wear damage starts?",
+      "answer": "NOT IN CORPUS",
+      "sources": [
+        "2026-02-20_email_chain-lubrication-frequency-humidity.md (2026-02-20) \u00a7 Body",
+        "2026-06-09_incident_under-shrink-cold-start.md (2026-06-09) \u00a7 Summary + Investigation",
+        "2026-06-09_incident_under-shrink-cold-start.md (2026-06-09) \u00a7 Fix + Takeaway",
+        "2026-03-17_email_conditional-glue-purge-proposal.md (2026-03-17) \u00a7 Body",
+        "2026-04-28_decision_checkweigher-recalibration-summer.md (2026-04-28) \u00a7 Context"
+      ]
+    },
+    {
+      "question": "You use a slip-sheet interleave after layer 5 only (not every layer, not a different layer) to stabilize pallets built with the recycled-content board \u2014 what told you layer 5 was the right insertion point, and how would someone else recognize when a pallet needs this fix versus when the standard pattern is sufficient?",
+      "answer": "Layer 5 was basically a guess that worked. When I first saw the leaning pallets from Lot 24601, I figured the softer recycled-content board was letting upper layers shift under forklift handling. I needed something that wouldn't totally redo the pattern but would break up that shift progression. I tried a slip sheet after layer 5 \u2014 halfway up the 10-layer stack \u2014 rebuilt one of the leaning pallets that way, and it held vertical through a repeat handling test. Stuck with it.\n\nTwo weeks later I did a proper comparison: standard pattern averaged 4.8\u00b0 lean, slip-sheet interleave averaged 1.2\u00b0 lean, so it dropped lean by about three-quarters. That told me layer 5 was working.\n\nSomeone else would recognize the need by watching for lean after forklift handling, especially if the board flexes noticeably under hand pressure compared to older lots. If you're seeing 3-4 inches off vertical at the top or warehouse is flagging near-tips, and the board feels less rigid, you probably need the interleave.\n\n**Sources:** 2026-04-14_note_slip-sheet-interleave-trial-results.md \u00a7 Results + Observations + Status, \u00a7 Purpose + Method; 2026-04-01_incident_pallet-instability-transport.md \u00a7 Interim Fix + Disposition, \u00a7 Summary + Investigation",
+      "sources": [
+        "2026-04-14_note_slip-sheet-interleave-trial-results.md (2026-04-14) \u00a7 Results + Observations + Status",
+        "2026-04-14_note_slip-sheet-interleave-trial-results.md (2026-04-14) \u00a7 Purpose + Method",
+        "2026-04-01_incident_pallet-instability-transport.md (2026-04-01) \u00a7 Interim Fix + Disposition",
+        "2026-04-01_incident_pallet-instability-transport.md (2026-04-01) \u00a7 Summary + Investigation"
+      ]
+    },
+    {
+      "question": "You've been running shrink tunnel Zone 2 at 365\u00b0F in summer instead of the 375\u00b0F setpoint, but that caused under-shrink on a cool Monday morning after the AC ran all weekend \u2014 how do you actually decide each morning whether to run 365\u00b0F or go back to 375\u00b0F, and what does a good versus baggy shrink bundle look like under your \"shrink-coverage test\" inspection?",
+      "answer": "I check the plant's ambient temperature situation each morning before I decide \u2014 specifically whether the building's been running cool, like after a weekend with the AC on or a cold snap. The 365\u00b0F setpoint only works when sustained plant ambient is elevated, because the film and bundles are getting pre-heated just sitting in a hotter plant before they hit the tunnel infeed. On a cool morning, that ambient pre-heat isn't there, so 365\u00b0F doesn't deliver enough total heat and you get baggy film.\n\nAfter any period the plant's been unusually cool, I treat 365\u00b0F as something to confirm with a test bundle, not something to leave dialed in on autopilot. A good shrink bundle under my shrink-coverage test shows no baggy film, no visible looseness at the bundle ends, same tight visual coverage as 375\u00b0F gives. Baggy means incomplete shrink \u2014 you can see looseness, especially at the ends.\n\n**Sources:** 2026-06-09_incident_under-shrink-cold-start.md \u00a7 Summary + Investigation, \u00a7 Fix + Takeaway; 2026-05-26_note_shrink-tunnel-zone2-seasonal-adjustment.md \u00a7 Background + Why this works, \u00a7 Recommendation",
+      "sources": [
+        "2026-06-09_incident_under-shrink-cold-start.md (2026-06-09) \u00a7 Summary + Investigation",
+        "2026-05-26_note_shrink-tunnel-zone2-seasonal-adjustment.md (2026-05-26) \u00a7 Background + Why this works (my understanding)",
+        "2026-06-09_incident_under-shrink-cold-start.md (2026-06-09) \u00a7 Fix + Takeaway",
+        "2026-05-26_note_shrink-tunnel-zone2-seasonal-adjustment.md (2026-05-26) \u00a7 Recommendation"
+      ]
+    },
+    {
+      "question": "The reject-lane label applicator needs a manual timing offset adjustment when reject volume runs elevated, using \"a small offset dial on the applicator control panel\" \u2014 where exactly is that dial, which direction do you turn it and by how much, and how do you know when reject volume is high enough and sustained enough that the adjustment is needed?",
+      "answer": "I nudge the dial about two clicks earlier \u2014 it's a small offset dial on the applicator control panel, not something I've seen in any manual. The direction is \"earlier\" in the timing cycle, meaning the applicator fires sooner relative to the case-present sensor trigger. I turn it back to neutral when reject volume returns to normal, because the two-click offset over-corrects at lower reject-lane speeds.\n\nI know the adjustment is needed when reject volume runs high for a sustained period \u2014 roughly an hour or more of elevated rejects moving through that lane fast and steady. That's when the timing mismatch between the sensor trigger and the faster reject-lane conveyor speed shows up as crooked label application, bad enough to obscure legibility on things like best-by dates.\n\n**Sources:** [2026-06-16_incident_label-misapplication-checkweigher-lane.md \u00a7 Fix + Note], [2026-06-16_incident_label-misapplication-checkweigher-lane.md \u00a7 Summary + Investigation]",
+      "sources": [
+        "2026-06-16_incident_label-misapplication-checkweigher-lane.md (2026-06-16) \u00a7 Fix + Note",
+        "2026-06-16_incident_label-misapplication-checkweigher-lane.md (2026-06-16) \u00a7 Summary + Investigation"
+      ]
+    },
+    {
+      "question": "Marcus Ihejirika at CorePak Supply has been your direct contact for years and helped you work the recycled-content board issue without going through general support \u2014 what specifically makes that relationship work (how you escalate to him, what he needs from you to get engineering involved, response-time expectations), and what would break if a successor just called the main CorePak line instead?",
+      "answer": "Marcus works because I go straight to him with data, not complaints. When the recycled-content board started splitting at the flap-tuck station in January, I didn't call the general line \u2014 I sent Marcus the flex-test numbers from my incident write-up and told him what I was seeing. He confirmed the recycled stock runs more brittle at score lines and said their engineering team could adjust score depth if I gave them the data. That's the loop: I give him numbers, he gets engineering involved, things move. Response time's been good \u2014 last week turnaround when I talked to him in February about the board issue. If a successor just calls the main CorePak line, they'll get routed through general support, probably have to re-explain the whole technical context every time, and lose the direct engineering escalation path. Marcus knows our line, knows the history \u2014 that continuity matters.\n\n**Sources:** 2026-02-09_note_recycled-corrugate-board-qualification.md \u00a7 Background + Status; 2026-06-23_note_handoff-key-contacts-open-items.md \u00a7 Key Contacts; 2026-01-26_incident_case-splitting-flap-tuck.md \u00a7 Root Cause",
+      "sources": [
+        "2026-02-09_note_recycled-corrugate-board-qualification.md (2026-02-09) \u00a7 Background + Status",
+        "2026-06-23_note_handoff-key-contacts-open-items.md (2026-06-23) \u00a7 Why I'm writing this + Key Contacts",
+        "2026-01-26_incident_case-splitting-flap-tuck.md (2026-01-26) \u00a7 Disposition",
+        "2026-01-26_incident_case-splitting-flap-tuck.md (2026-01-26) \u00a7 Root Cause (working theory)"
+      ]
+    }
+  ]
+}

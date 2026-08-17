@@ -1,0 +1,80 @@
+{
+  "sop_updates": [
+    {
+      "title": "Flap-tuck servo torque adjustment for recycled-content corrugate board",
+      "target_sop": "NEW",
+      "change_type": "add_condition",
+      "current_practice": "Frank dropped the flap-tuck servo torque to 38 when the recycled-content board started splitting cases in December. He validated the setting through a 200-case controlled comparison showing zero splits at torque 38 versus 3.0% splits at the old setting, with flap closure quality maintained.",
+      "proposed_text": "When running recycled-content corrugate board from CorePak Supply (\u226530% recycled fiber): Reduce flap-tuck servo torque to 38. Validate with split-rate inspection (target: 0 splits per 200 cases) and light-table closure quality check (no under-closure flags). Monitor for customer complaints or downstream failures. If recycled-content board exhibits flex-test brittleness at score lines compared to virgin fiber stock, maintain reduced torque setting until supplier adjusts score depth or board spec is requalified.",
+      "rationale": "Recycled-content board runs more brittle at score lines, especially in humid conditions. The original torque setting caused 3.0% case splits; torque 38 eliminated splits while maintaining closure quality. Currently an undocumented workaround Frank runs manually.",
+      "confidence": "high",
+      "citations": [
+        "2026-01-12_decision_flap-tuck-torque-adjustment.md",
+        "2026-01-26_incident_case-splitting-flap-tuck.md",
+        "2026-02-09_note_recycled-corrugate-board-qualification.md"
+      ]
+    },
+    {
+      "title": "Slip-sheet interleave at layer 5 for recycled-content board pallets",
+      "target_sop": "NEW",
+      "change_type": "add_condition",
+      "current_practice": "Frank uses a slip-sheet interleave after layer 5 only (not every layer) to stabilize pallets built with recycled-content board. Layer 5 was determined through trial: it reduced lean from 4.8\u00b0 average to 1.2\u00b0 average. He recognizes the need by watching for 3-4 inches off vertical lean after forklift handling and checking if board feels less rigid under hand pressure.",
+      "proposed_text": "When building pallets with recycled-content corrugate board (standard 10-layer, 8-cases-per-layer, 80-case pattern): Insert one slip sheet after layer 5 if board exhibits reduced rigidity (noticeably flexes under hand pressure compared to virgin fiber lots) or if pallets show \u22653 inches off vertical lean at top layer after forklift handling. Validate stabilization with repeat handling test (target: <2\u00b0 lean). Apply this pattern when warehouse flags near-tip pallets and board compression resistance is lower than standard.",
+      "rationale": "Recycled-content board is less rigid and allows upper layers to shift laterally under forklift handling. Layer 5 insertion (midpoint of 10-layer stack) reduced lean by approximately 75% in controlled comparison. Currently an undocumented workaround.",
+      "confidence": "high",
+      "citations": [
+        "2026-04-14_note_slip-sheet-interleave-trial-results.md",
+        "2026-04-01_incident_pallet-instability-transport.md"
+      ]
+    }
+  ],
+  "contact_handoffs": [
+    {
+      "name": "Marcus Ihejirika",
+      "organization": "CorePak Supply",
+      "role": "Account Rep",
+      "call_them_for": "Direct technical escalations for corrugate board spec/score-depth issues; bypasses general support line for faster engineering involvement. Send data (e.g., flex-test numbers) to get their engineering team involved directly.",
+      "why_it_matters": "Provides direct engineering escalation path with ~1-week response time vs. general support line routing. Knows Line 4 history and technical context, avoiding re-explanation. Critical for ongoing recycled-content board issue resolution.",
+      "successor_named": false,
+      "citations": [
+        "2026-02-09_note_recycled-corrugate-board-qualification.md",
+        "2026-06-23_note_handoff-key-contacts-open-items.md",
+        "2026-01-26_incident_case-splitting-flap-tuck.md"
+      ]
+    },
+    {
+      "name": "Priya Nadarajah",
+      "organization": "Facilities Engineering",
+      "role": "Facilities Engineering",
+      "call_them_for": "HVAC, exhaust, venting issues on Line 4. Currently working the checkweigher heat-shielding request (see May 11 email) to address summer temperature drift requiring 2-hour recalibration intervals.",
+      "why_it_matters": "Owns the open facilities request for checkweigher heat-shielding or relocation needed to resolve summer calibration drift issue on Line 4. This unresolved item directly affects production quality control intervals May-Sept.",
+      "successor_named": false,
+      "citations": [
+        "2026-06-23_note_handoff-key-contacts-open-items.md"
+      ]
+    },
+    {
+      "name": "Tom Rutkowski",
+      "organization": "Maintenance",
+      "role": "Maintenance Lead",
+      "call_them_for": "Adjusting scheduled PM intervals (not just break-fix). Specifically for formalizing seasonal adjustments like the summer chain lube top-up at 1-week mark (June-Sept) that's currently undocumented but prevents annual chain segment replacement.",
+      "why_it_matters": "Owns PM schedule modifications. The informal summer chain lube top-up (day 7-9 vs. standard 14-day interval) has reduced chain replacement frequency from annually to every 2 years but is not on any official PM sheet.",
+      "successor_named": false,
+      "citations": [
+        "2026-06-23_note_handoff-key-contacts-open-items.md",
+        "2026-02-20_email_chain-lubrication-frequency-humidity.md"
+      ]
+    },
+    {
+      "name": "Denise Okafor",
+      "organization": "Applied Adhesives",
+      "role": "Technical Support",
+      "call_them_for": "Glue tank temperature or bead-quality issues that may be formulation problems vs. machine problems. She can help rule in/out whether an issue is adhesive formulation-related.",
+      "why_it_matters": "Vendor technical resource for diagnosing whether glue performance issues stem from formulation vs. equipment, helping avoid unnecessary machine troubleshooting when the adhesive is the root cause.",
+      "successor_named": false,
+      "citations": [
+        "2026-06-23_note_handoff-key-contacts-open-items.md"
+      ]
+    }
+  ]
+}
