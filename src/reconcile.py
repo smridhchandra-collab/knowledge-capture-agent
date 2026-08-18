@@ -43,7 +43,7 @@ SEVERITY_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3}
 FLAG_ITEM = {
     "type": "object",
     "properties": {
-        "title": {"type": "string", "maxLength": 100},
+        "title": {"type": "string", "maxLength": 140},
         "discrepancy_type": {
             "type": "string",
             "enum": [
@@ -60,7 +60,7 @@ FLAG_ITEM = {
         },
         "practice": {
             "type": "string",
-            "maxLength": 400,
+            "maxLength": 700,
             "description": "What the person actually does, per the artifacts.",
         },
         "practice_citations": {
@@ -73,12 +73,12 @@ FLAG_ITEM = {
         "severity": {"type": "string", "enum": ["critical", "high", "medium", "low"]},
         "suggested_update": {
             "type": "string",
-            "maxLength": 600,
+            "maxLength": 900,
             "description": "Proposed SOP wording, including any conditions.",
         },
         "evidence_caveat": {
             "type": "string",
-            "maxLength": 300,
+            "maxLength": 400,
             "description": (
                 "Where the artifacts disagree with each other or the practice is "
                 "condition-dependent, state it. Write 'none' if the evidence is consistent."
@@ -126,7 +126,9 @@ error into the procedure.
 - `suggested_update` must be procedural wording a reviewer could act on, including the \
 conditions under which it applies.
 - Severity reflects consequence: product/safety risk is critical or high; efficiency or \
-housekeeping is medium or low."""
+housekeeping is medium or low.
+- Be terse. `title` is a headline, `practice` is two or three sentences. Field length limits \
+are enforced and an over-long flag is discarded, so brevity is not a style preference here."""
 
 
 @dataclass
