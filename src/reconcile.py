@@ -33,7 +33,7 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-from .capture import corpus_filenames
+from .capture import corpus_filenames, parse_array
 from .interview import OUTPUT_DIR
 from .llm import USAGE, complete
 from .store import Retrieved, get_collection, retrieve
@@ -231,12 +231,25 @@ def reconcile_section(chunk: dict, k: int = 5) -> tuple[list[dict], list[str]]:
         label=f"{chunk['metadata']['sop_id']} {chunk['metadata']['section'][:22]}",
     )
     payload = next(b for b in resp.content if b.type == "tool_use").input
-    errors = [
-        f"{chunk['id']}: {e.message[:120]}"
-        for e in Draft202012Validator(FLAGS_SCHEMA).iter_errors(payload)
-    ]
-    flags = payload.get("flags", []) if not errors else []
-    return [f for f in flags if isinstance(f, dict)], errors
+
+    # Same recovery as Stage 5: the array may arrive as a JSON string, possibly
+    # truncated. Validate each flag on its own rather than rejecting the batch —
+    # one over-long field should not discard the three flags that were fine.
+    flags = parse_array(payload.get("flags", []))
+    if not isinstance(flags, list):
+        return [], [f"{chunk['id']}: flags is {type(flags).__name__}, not a list"]
+
+    validator = Draft202012Validator(FLAG_ITEM)
+    good, errors = [], []
+    for i, flag in enumerate(flags):
+        if not isinstance(flag, dict):
+            errors.append(f"{chunk['id']}[{i}]: not an object")
+            continue
+        problems = [e.message[:150] for e in validator.iter_errors(flag)]
+        (good if not problems else errors).append(
+            flag if not problems else f"{chunk['id']}[{i}]: {'; '.join(problems)}"
+        )
+    return good, errors
 
 
 def reconcile(sop_id: str | None = None, limit: int | None = None) -> Reconciliation:
@@ -289,6 +302,11 @@ def show(result: Reconciliation) -> None:
         by_sop[f.sop_id] = by_sop.get(f.sop_id, 0) + 1
     for sop, n in sorted(by_sop.items()):
         print(f"  {sop}: {n}")
+
+    # Failures are printed, never just counted: a silent rejection looks exactly
+    # like a corpus with no discrepancies in it.
+    for e in result.schema_errors:
+        print(f"  SCHEMA  {e}")
 
 
 def main() -> None:
