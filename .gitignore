@@ -16,3 +16,7 @@ chroma_db/
 
 # Generated interview / capture outputs
 output/
+
+# Local build scaffolding (not published)
+CLAUDE.md
+BUILD_PLAN.md

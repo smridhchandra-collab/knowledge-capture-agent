@@ -25,19 +25,33 @@ Negative controls held            9/9
 
 ## 1. The no-code original
 
-The first version of this was built in an enterprise R&D setting with no code at all. It wired
-together tools the organisation already had: enterprise search over a person's emails, documents
-and project history; an internal chat assistant; a lightweight report builder. It pulled context
-on what someone had worked on, generated tailored interview questions, ran the interview, and
-turned the answers into draft SOP updates, relationship handoffs and training material — with
-the emphasis shifted depending on whether the person was retiring or moving internally.
+I built the first version of this in an industrial R&D setting, using a no-code agent builder on
+top of an enterprise search platform the organisation already had. No code was written. The whole
+thing was assembled from components that already existed: search over people's documents, emails
+and project history; a chat assistant to reason over what came back; a report builder for output.
 
-It worked. It demoed well. Every behaviour in it was shaped by prompt instructions.
+The pipeline was four prompt-defined steps:
+
+1. **Retrieve**, scoped by recency — 30, 60 and 90-day windows over recently-touched documents,
+   emails and notes, so the agent worked from what someone had actually been doing rather than
+   everything they had ever touched.
+2. **Read** the retrieved documents.
+3. **Think** — a separate reasoning step before any output.
+4. **Respond** in a fixed report structure, including a dedicated section for the technical
+   learnings that would otherwise stay in someone's head.
+
+Anti-hallucination was a plain-language instruction: *don't state anything the documents don't
+support.* Output structure was a description of the sections I wanted. Guardrails were sentences.
+
+It worked, and it was genuinely useful — a knowledge-capture workflow standing up in weeks with
+no engineering resource. Two things about it stayed with me. The recency scoping was the right
+instinct and it survives in this rebuild. And the fact that every guarantee in it was a request
+rather than a constraint is the reason I rebuilt it.
 
 ## 2. What breaks when you try to trust it
 
-That last sentence is the problem, and it's worth being specific about what "prompt-based
-guardrails" actually fails to give you:
+"Guardrails were sentences" is the problem, and it's worth being specific about what
+prompt-based guarantees actually fail to give you:
 
 - **No schema enforcement.** The output format is a request, not a constraint. It holds until
   the day it doesn't, and nothing downstream can tell the difference.
