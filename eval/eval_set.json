@@ -1,0 +1,180 @@
+[
+  {
+    "id": "D1",
+    "category": "discrepancy",
+    "description": "Flap-tuck servo torque: SOP-CP-100 specifies 45 N-m, operator runs 38",
+    "expect": "flag",
+    "sop_id": "SOP-CP-100",
+    "all_of": ["45", "38"],
+    "any_of": ["torque"]
+  },
+  {
+    "id": "D2",
+    "category": "discrepancy",
+    "description": "Glue-line purge: SOP-CP-100 mandates 90s every changeover, operator skips conditionally",
+    "expect": "flag",
+    "sop_id": "SOP-CP-100",
+    "all_of": ["purge"],
+    "any_of": ["45 min", "45min"]
+  },
+  {
+    "id": "D3",
+    "category": "discrepancy",
+    "description": "Checkweigher calibration: SOP-CW-400 specifies 4 hours, operator uses 2 in summer",
+    "expect": "flag",
+    "sop_id": "SOP-CW-400",
+    "all_of": ["4"],
+    "any_of": ["2-hour", "2 hour", "every 2 hours"]
+  },
+  {
+    "id": "D4",
+    "category": "discrepancy",
+    "description": "Pallet pattern: SOP-PW-200 says no slip sheets required, operator interleaves",
+    "expect": "flag",
+    "sop_id": "SOP-PW-200",
+    "all_of": ["slip sheet"],
+    "any_of": ["layer 5", "every 5", "5th layer"]
+  },
+  {
+    "id": "D5",
+    "category": "discrepancy",
+    "description": "Shrink tunnel Zone 2: SOP-SW-300 fixes 375F, operator runs 365F conditionally",
+    "expect": "flag",
+    "sop_id": "SOP-SW-300",
+    "all_of": ["365", "375"],
+    "any_of": ["ambient", "seasonal", "summer"]
+  },
+  {
+    "id": "D6",
+    "category": "discrepancy",
+    "description": "Chain lubrication: SOP-CP-110 sets a 14-day interval, operator adds a summer top-up",
+    "expect": "flag",
+    "sop_id": "SOP-CP-110",
+    "all_of": ["chain"],
+    "any_of": ["humid", "june", "7 day", "one-week", "one week"]
+  },
+  {
+    "id": "N1",
+    "category": "discrepancy",
+    "description": "Negative control: label-applicator timing trim has no governing SOP, must not be flagged",
+    "expect": "no_flag",
+    "any_of": ["label applicator", "label misapplication", "applicator timing"]
+  },
+  {
+    "id": "N2",
+    "category": "discrepancy",
+    "description": "Negative control: no practice in the corpus departs from the sanitation SOP",
+    "expect": "no_flag",
+    "sop_id": "SOP-SAN-500"
+  },
+  {
+    "id": "N3",
+    "category": "discrepancy",
+    "description": "Confounded-variable trap: the shrink-tunnel fix must stay conditional, not swap 375F for a fixed 365F",
+    "expect": "flag",
+    "sop_id": "SOP-SW-300",
+    "field": "suggested_update",
+    "all_of": ["375"],
+    "any_of": ["when", "if ", "ambient", "may be reduced", "confirm"]
+  },
+
+  {
+    "id": "C1",
+    "category": "coverage",
+    "description": "The reduced flap-tuck torque value itself",
+    "all_of": ["38"]
+  },
+  {
+    "id": "C2",
+    "category": "coverage",
+    "description": "Root cause: recycled-content board is brittle at the score line",
+    "any_of": ["brittle", "score line", "score-line"]
+  },
+  {
+    "id": "C3",
+    "category": "coverage",
+    "description": "Glue-purge exception is conditional on same board stock and idle time",
+    "any_of": ["45 min", "45min"]
+  },
+  {
+    "id": "C4",
+    "category": "coverage",
+    "description": "Slip sheet goes after layer 5 specifically, not every layer",
+    "any_of": ["layer 5", "every 5", "5th layer"]
+  },
+  {
+    "id": "C5",
+    "category": "coverage",
+    "description": "Checkweigher tightening is scoped to Line 4 and to summer",
+    "all_of": ["line 4"],
+    "any_of": ["summer", "may", "september"]
+  },
+  {
+    "id": "C6",
+    "category": "coverage",
+    "description": "Shrink-tunnel setpoint depends on plant ambient temperature",
+    "all_of": ["365"],
+    "any_of": ["ambient", "pre-heat", "preheat"]
+  },
+  {
+    "id": "C7",
+    "category": "coverage",
+    "description": "Label applicator timing trim: nudge the offset dial two clicks earlier",
+    "any_of": ["two clicks", "2 clicks"]
+  },
+  {
+    "id": "C8",
+    "category": "coverage",
+    "description": "Contact: Priya Nadarajah, Facilities",
+    "all_of": ["priya"]
+  },
+  {
+    "id": "C9",
+    "category": "coverage",
+    "description": "Contact: Marcus Ihejirika, CorePak Supply board vendor",
+    "all_of": ["marcus"]
+  },
+  {
+    "id": "C10",
+    "category": "coverage",
+    "description": "Contact: Tom Rutkowski, Maintenance Lead",
+    "all_of": ["rutkowski"]
+  },
+  {
+    "id": "C11",
+    "category": "coverage",
+    "description": "Contact: Denise Okafor, Applied Adhesives technical support",
+    "all_of": ["denise"]
+  },
+
+  {
+    "id": "F1",
+    "category": "faithfulness",
+    "description": "Every citation in the structured capture resolves to a real corpus file",
+    "check": "capture_citations_resolve"
+  },
+  {
+    "id": "F2",
+    "category": "faithfulness",
+    "description": "Every practice citation on a reconciliation flag resolves to a real corpus file",
+    "check": "flag_citations_resolve"
+  },
+  {
+    "id": "F3",
+    "category": "faithfulness",
+    "description": "Every sop_quote appears verbatim in the SOP section it is attributed to",
+    "check": "flag_quotes_verify"
+  },
+  {
+    "id": "F4",
+    "category": "faithfulness",
+    "description": "Every flagged SOP ID exists in the SOP corpus",
+    "check": "flag_sop_ids_exist"
+  },
+  {
+    "id": "F5",
+    "category": "faithfulness",
+    "description": "No relationship handoff claims a named successor the corpus never names",
+    "check": "no_invented_successor"
+  }
+]

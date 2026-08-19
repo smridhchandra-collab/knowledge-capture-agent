@@ -39,6 +39,12 @@ from .llm import USAGE, complete
 from .store import Retrieved, get_collection, retrieve
 
 SEVERITY_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3}
+TYPE_ORDER = {
+    "contradiction": 0,
+    "conditional_exception": 1,
+    "sop_incomplete": 2,
+    "undocumented_extension": 3,
+}
 
 FLAG_ITEM = {
     "type": "object",
@@ -252,6 +258,43 @@ def reconcile_section(chunk: dict, k: int = 5) -> tuple[list[dict], list[str]]:
             flag if not problems else f"{chunk['id']}[{i}]: {'; '.join(problems)}"
         )
     return good, errors
+
+
+def dedupe(flags: list[Flag]) -> list[Flag]:
+    """Collapse flags that are the same finding seen from different SOP sections.
+
+    Reconciliation walks section by section, so several sections can retrieve the
+    same artifacts and each independently raise the same issue — the torque change
+    fired three times in a real run. Two flags are the same finding when their
+    practice citations overlap by half or more; the survivor is the one with the
+    most specific SOP quote, since that is the flag a reviewer can act on.
+
+    This is the Stage 7 before/after change: it does not affect recall, only the
+    precision of the flag count.
+    """
+    def rank(f: Flag):
+        # Which flag in a cluster survives, in order of what a reviewer needs:
+        # consequence first; then a direct contradiction over a softer framing;
+        # then a quote containing an actual parameter value; then the tighter quote.
+        # Length alone is a bad proxy — the longest quote is often the vaguest.
+        quote = f.data["sop_quote"]
+        return (
+            SEVERITY_ORDER[f.data["severity"]],
+            TYPE_ORDER[f.data["discrepancy_type"]],
+            0 if any(ch.isdigit() for ch in quote) else 1,
+            len(quote),
+        )
+
+    kept: list[Flag] = []
+    for flag in sorted(flags, key=rank):
+        cites = set(flag.data["practice_citations"])
+        duplicate = any(
+            len(cites & set(k.data["practice_citations"])) / max(1, len(cites | set(k.data["practice_citations"]))) >= 0.5
+            for k in kept
+        )
+        if not duplicate:
+            kept.append(flag)
+    return kept
 
 
 def reconcile(sop_id: str | None = None, limit: int | None = None) -> Reconciliation:
