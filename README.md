@@ -224,6 +224,9 @@ which is the entire argument for having one.
 
 ## 5. Running it
 
+Install first — every command below needs the dependencies, including `evaluate`, which is
+free to run but still imports the pipeline modules.
+
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
@@ -238,7 +241,12 @@ python -m src.evaluate                         # score it (no API cost)
 
 Useful flags: `--interactive` to answer as the departing person, `--dry-run` on any stage to see
 the prompts and schemas without spending anything, `--sop SOP-CP-100` to reconcile one procedure.
-A full pipeline run costs roughly $0.35 on Sonnet.
+A full pipeline run costs roughly $0.35 on Sonnet. `python -m src.evaluate` makes no API calls.
+
+**About the two reconciliation files.** `output/reconciliation.json` holds all 11 flags exactly as
+raised — that is the "before" column in the table above. `output/reconciliation_deduped.json` holds
+the 6 that survive deduplication and is the reviewable output. Both are committed so the
+before/after numbers can be verified rather than taken on trust.
 
 ## 6. What I'd harden next
 

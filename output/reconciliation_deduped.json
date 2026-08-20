@@ -1,0 +1,107 @@
+[
+  {
+    "sop_id": "SOP-CP-100",
+    "sop_section": "3. Standard Operating Parameters",
+    "trusted": true,
+    "title": "Flap-tuck servo torque reduced to 38 N\u00b7m without Packaging Engineering sign-off",
+    "discrepancy_type": "contradiction",
+    "sop_quote": "Flap-tuck servo torque of 45 N\u00b7m is calibrated against Board Spec X-12 and must not be adjusted without Packaging Engineering sign-off",
+    "practice": "Operator reduced flap-tuck servo torque from 45 N\u00b7m to 38 N\u00b7m in January 2026 to address case-splitting on new recycled-content corrugate board. The adjustment was made autonomously without Packaging Engineering sign-off and has been running continuously since mid-January. As of June 2026, this remains an informal workaround not formally written into any SOP.",
+    "practice_citations": [
+      "2026-01-12_decision_flap-tuck-torque-adjustment.md",
+      "2026-01-26_incident_case-splitting-flap-tuck.md",
+      "2026-06-23_note_handoff-key-contacts-open-items.md",
+      "2026-02-09_note_recycled-corrugate-board-qualification.md"
+    ],
+    "severity": "high",
+    "suggested_update": "Flap-tuck servo torque shall be set to 45 N\u00b7m for Board Spec X-12. For recycled-content corrugate board exhibiting elevated case-splitting at standard torque, torque may be reduced to 38 N\u00b7m after confirming flap closure integrity, with Packaging Engineering notification and formal board-spec qualification review initiated within 2 weeks. Any torque adjustment must not be sustained beyond 90 days without Packaging Engineering sign-off and SOP update.",
+    "evidence_caveat": "The practice is explicitly condition-dependent: the 38 N\u00b7m setting applies only to the new recycled-content board lot introduced December 2025, not to the original Board Spec X-12. The operator acknowledges this as a workaround pending formal board-spec qualification.",
+    "confidence": "high"
+  },
+  {
+    "sop_id": "SOP-CW-400",
+    "sop_section": "1. Purpose & Scope + 2. Calibration Procedure",
+    "trusted": true,
+    "title": "Checkweigher calibration interval reduced to 2 hours during summer months (May\u2013Sept) on Line 4",
+    "discrepancy_type": "conditional_exception",
+    "sop_quote": "Perform zero/tare calibration every 4 hours thereafter for the remainder of the shift.",
+    "practice": "The operator recalibrates Line 4's checkweigher every 2 hours (instead of 4) during May through September due to drift caused by heat and humidity from the adjacent shrink tunnel exhaust vent. This seasonal adjustment prevents out-of-tolerance readings that would trigger auto-divert to reject around hour 3. The standard 4-hour interval is used the rest of the year.",
+    "practice_citations": [
+      "2026-04-28_decision_checkweigher-recalibration-summer.md",
+      "2026-06-23_note_handoff-key-contacts-open-items.md"
+    ],
+    "severity": "high",
+    "suggested_update": "Perform zero/tare calibration every 4 hours thereafter for the remainder of the shift. Exception: For Line 4 during May\u2013September, perform zero/tare calibration every 2 hours due to thermal drift from proximity to shrink tunnel exhaust. Resume 4-hour interval if environmental controls (vent shielding/relocation) are implemented.",
+    "evidence_caveat": "Practice is condition-dependent: 2-hour interval applies only to Line 4 and only May\u2013September. Operator notes this is a workaround pending facilities fix for environmental issue.",
+    "confidence": "high"
+  },
+  {
+    "sop_id": "SOP-PW-200",
+    "sop_section": "1. Purpose & Scope + 2. Pre-Run Inspection + 3. Standard Case Pattern",
+    "trusted": true,
+    "title": "Slip sheets added every 5 layers for certain board lots despite SOP stating none required",
+    "discrepancy_type": "conditional_exception",
+    "sop_quote": "No slip sheets required between layers for standard corrugate (Board Spec X-12 or equivalent)",
+    "practice": "For recycled-content board lots with reduced rigidity (e.g., Lot 24601 and subsequent similar lots since January 2026), the operator interleaves a slip sheet after layer 5 to prevent pallet instability. This practice has been used informally for weeks with significant improvement in pallet stability (lean reduced from avg. 4.8\u00b0 to 1.2\u00b0) but has not been formally documented or approved by Engineering.",
+    "practice_citations": [
+      "2026-04-01_incident_pallet-instability-transport.md",
+      "2026-04-14_note_slip-sheet-interleave-trial-results.md",
+      "2026-02-09_note_recycled-corrugate-board-qualification.md"
+    ],
+    "severity": "high",
+    "suggested_update": "No slip sheets required between layers for standard corrugate (Board Spec X-12 or equivalent). For recycled-content board lots exhibiting reduced rigidity (as determined by Quality's board qualification review or operator assessment showing excessive case flex), interleave one slip sheet after layer 5 to prevent pallet instability during handling and transport. Document board lot number and notify Engineering for formal pattern approval.",
+    "evidence_caveat": "The practice is conditional on board rigidity characteristics. The operator notes this is an informal workaround awaiting Engineering approval, not yet a formally documented specification change. Applied specifically to recycled-content board lots since January 2026.",
+    "confidence": "high"
+  },
+  {
+    "sop_id": "SOP-SW-300",
+    "sop_section": "1. Purpose & Scope + 2. Standard Operating Parameters",
+    "trusted": true,
+    "title": "Zone 2 temperature adjusted seasonally based on plant ambient; SOP specifies fixed 375\u00b0F year-round",
+    "discrepancy_type": "conditional_exception",
+    "sop_quote": "Zone 2 (main shrink) | 375\u00b0F",
+    "practice": "Operator reduces Zone 2 from 375\u00b0F to approximately 365\u00b0F during summer months (June through early September) when sustained plant ambient temperature is elevated. The reduced setpoint delivers equivalent shrink quality in warm conditions because film enters the tunnel pre-heated by ambient. Operator reverts to 375\u00b0F during cooler periods, after weekend AC runs, or when ambient is lower.",
+    "practice_citations": [
+      "2026-05-26_note_shrink-tunnel-zone2-seasonal-adjustment.md",
+      "2026-06-09_incident_under-shrink-cold-start.md"
+    ],
+    "severity": "medium",
+    "suggested_update": "Zone 2 (main shrink): 375\u00b0F standard. When sustained plant ambient temperature is elevated (e.g., summer months), Zone 2 may be reduced toward 365\u00b0F. Confirm adequate shrink coverage with a test bundle before relying on the reduced setpoint, especially after periods of cooler ambient (weekends with AC, cold snaps, etc.).",
+    "evidence_caveat": "Operator explicitly states this is ambient-conditional, not a fixed alternative setpoint. Under-shrink incident on 2026-06-09 confirms that 365\u00b0F fails when plant ambient is cooler than expected.",
+    "confidence": "high"
+  },
+  {
+    "sop_id": "SOP-CP-110",
+    "sop_section": "1. Purpose & Scope + 2. Daily Tasks (Operator) + 3. Biweekly Tasks (Maintenance)",
+    "trusted": true,
+    "title": "Main drive chain lubrication frequency varies seasonally in practice",
+    "discrepancy_type": "conditional_exception",
+    "sop_quote": "Lubricate main drive chain with food-grade lubricant FG-Lube 220. Standard interval: every 14 days.",
+    "practice": "Frank lubricates the main drive chain every 14 days per SOP, but adds a manual top-up at the one-week mark during high-humidity months (approximately June through September). He reports chain runs dry by day 8-9 in summer humidity, and this additional lubrication reduced chain segment replacement frequency from annually to every two years.",
+    "practice_citations": [
+      "2026-02-20_email_chain-lubrication-frequency-humidity.md"
+    ],
+    "severity": "medium",
+    "suggested_update": "Lubricate main drive chain with food-grade lubricant FG-Lube 220. Standard interval: every 14 days. During high-humidity periods (approximately June\u2013September), perform an additional light application at 7 days between full lubrications if chain appears dry or audibly louder than normal.",
+    "evidence_caveat": "The practice is condition-dependent on seasonal humidity. Frank describes this as an informal addition to the standard schedule, not a replacement of it.",
+    "confidence": "high"
+  },
+  {
+    "sop_id": "SOP-CP-100",
+    "sop_section": "4. Changeover Procedure + 5. Quality Checks + 6. References",
+    "trusted": true,
+    "title": "Glue purge conditionally skipped contrary to mandatory 90-second requirement",
+    "discrepancy_type": "conditional_exception",
+    "sop_quote": "Purge glue lines for 90 seconds before running the first case of any changeover, to clear residual glue and ensure a consistent bead prior to production.",
+    "practice": "Frank skips the 90-second glue purge when two specific conditions are met: (a) the changeover is between case sizes using the same board stock/spec, and (b) the line has been idle less than 45 minutes. He performs the full 90-second purge in all other situations, including any board stock change or idle time over 45 minutes.",
+    "practice_citations": [
+      "2026-03-17_email_conditional-glue-purge-proposal.md",
+      "2026-03-03_note_changeover-efficiency-review.md",
+      "2026-06-23_note_handoff-key-contacts-open-items.md"
+    ],
+    "severity": "medium",
+    "suggested_update": "Step 7: Purge glue lines for 90 seconds before running the first case. Exception: the purge may be skipped when both conditions apply: (a) changeover is between case sizes using the same board stock/spec, and (b) line has been idle less than 45 minutes. For all other changeovers, including any board stock change or idle time exceeding 45 minutes, perform the full 90-second purge.",
+    "evidence_caveat": "none",
+    "confidence": "high"
+  }
+]

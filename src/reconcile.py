@@ -368,20 +368,31 @@ def main() -> None:
 
     result = reconcile(args.sop, args.limit)
 
-    OUTPUT_DIR.mkdir(exist_ok=True)
-    out = OUTPUT_DIR / "reconciliation.json"
-    out.write_text(
-        json.dumps(
+    def serialise(flags: list[Flag]) -> str:
+        return json.dumps(
             [
                 {"sop_id": f.sop_id, "sop_section": f.sop_section, "trusted": f.trusted, **f.data}
-                for f in result.flags
+                for f in flags
             ],
             indent=2,
         )
-    )
+
+    # Both states are written on purpose. `reconciliation.json` is every flag as
+    # raised, which is what the eval harness scores as the "before" column;
+    # `reconciliation_deduped.json` is the reviewable output after collapsing
+    # duplicate findings. Keeping only one would make the eval table unverifiable.
+    OUTPUT_DIR.mkdir(exist_ok=True)
+    raw_path = OUTPUT_DIR / "reconciliation.json"
+    deduped_path = OUTPUT_DIR / "reconciliation_deduped.json"
+    raw_path.write_text(serialise(result.flags))
+    deduped_path.write_text(serialise(dedupe(result.trusted_flags)))
 
     show(result)
-    print(f"\nsaved -> {out}\nusage: {USAGE}")
+    print(
+        f"\nsaved -> {raw_path.name} ({len(result.flags)} flags as raised)"
+        f"\n         {deduped_path.name} ({len(dedupe(result.trusted_flags))} after dedupe)"
+        f"\nusage: {USAGE}"
+    )
 
 
 if __name__ == "__main__":
